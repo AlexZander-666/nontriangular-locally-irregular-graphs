@@ -1,0 +1,101 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-27T07:34:07Z lean -j1 -DwarningAsError=true -o Extremal.olean Extremal.lean exit 0 6.025
+2026-12-27T07:34:09Z lean -j1 -DwarningAsError=true -o Balance.olean Balance.lean exit 0 2.195
+2026-12-27T07:34:10Z lean -j1 -DwarningAsError=true -o Graph.olean Graph.lean exit 0 1.184
+2026-12-27T07:34:11Z lean -j1 -DwarningAsError=true -o Allocation.olean Allocation.lean exit 0 1.021
+2026-12-27T07:34:13Z lean -j1 -DwarningAsError=true -o Cut.olean Cut.lean exit 0 1.432
+2026-12-27T07:34:15Z lean -j1 -DwarningAsError=true -o Ready.olean Ready.lean exit 0 2.175
+2026-12-27T07:34:18Z lean -j1 -DwarningAsError=true -o ThreeCase.olean ThreeCase.lean exit 0 2.664
+2026-12-27T07:34:19Z lean -j1 -DwarningAsError=true -o Shapes.olean Shapes.lean exit 0 1.671
+2026-12-27T07:34:21Z lean -j1 -DwarningAsError=true -o Scalar.olean Scalar.lean exit 0 1.249
+2026-12-27T07:34:22Z lean -j1 -DwarningAsError=true -o Translate.olean Translate.lean exit 0 1.658
+2026-12-27T07:34:24Z lean -j1 -DwarningAsError=true -o Bridge.olean Bridge.lean exit 0 1.51
+2026-12-27T07:34:25Z lean -j1 -DwarningAsError=true -o Upper.olean Upper.lean exit 0 1.145
+2026-12-27T07:34:26Z lean -j1 -DwarningAsError=true -o Optimum.olean Optimum.lean exit 0 1.35
+2026-12-27T07:34:28Z lean -j1 -DwarningAsError=true -o Orbits.olean Orbits.lean exit 0 2.044
+2026-12-27T07:34:29Z lean -j1 -DwarningAsError=true -o Row.olean Row.lean exit 0 1.026
+2026-12-27T07:34:31Z lean -j1 -DwarningAsError=true -o Profiles.olean Profiles.lean exit 0 1.687
+2026-12-27T07:34:32Z lean -j1 -DwarningAsError=true -o Three.olean Three.lean exit 0 1.267
+2026-12-27T07:34:34Z lean -j1 -DwarningAsError=true -o Standard.olean Standard.lean exit 0 1.448
+2026-12-27T07:34:35Z lean -j1 -DwarningAsError=true -o Quotients.olean Quotients.lean exit 0 1.091
+2026-12-27T07:34:37Z lean -j1 -DwarningAsError=true -o DP.olean DP.lean exit 0 1.703
+2026-12-27T07:34:38Z lean -j1 -DwarningAsError=true -o Ranking.olean Ranking.lean exit 0 1.328
+2026-12-27T07:34:40Z lean -j1 -DwarningAsError=true -o Scan.olean Scan.lean exit 0 1.683
+2026-12-27T07:34:41Z lean -j1 -DwarningAsError=true -o Size.olean Size.lean exit 0 1.529
+2026-12-27T07:34:42Z lean -j1 -DwarningAsError=true -o Cycles.olean Cycles.lean exit 0 1.154
+2026-12-27T07:34:44Z lean -j1 -DwarningAsError=true -o Families.olean Families.lean exit 0 1.363
+2026-12-27T07:34:45Z lean -j1 -DwarningAsError=true -o Chart.olean Chart.lean exit 0 1.637
+2026-12-27T07:34:47Z lean -j1 -DwarningAsError=true -o PartitionRow.olean PartitionRow.lean exit 0 1.281
+2026-12-27T07:34:48Z lean -j1 -DwarningAsError=true -o Formula.olean Formula.lean exit 0 1.007
+2026-12-27T07:34:49Z lean -j1 -DwarningAsError=true -o Active.olean Active.lean exit 0 1.239
+2026-12-27T07:34:50Z lean -j1 -DwarningAsError=true -o Force.olean Force.lean exit 0 0.793
+2026-12-27T07:34:51Z lean -j1 -DwarningAsError=true -o AutoIso.olean AutoIso.lean exit 0 1.023
+2026-12-27T07:34:52Z lean -j1 -DwarningAsError=true -o Main29.olean Main29.lean exit 0 1.079
+2026-12-27T07:34:53Z lean -j1 -DwarningAsError=true -o Masked.olean Masked.lean exit 0 0.899
+2026-12-27T07:34:54Z lean -j1 -DwarningAsError=true -o Canonical.olean Canonical.lean exit 0 1.002
+2026-12-27T07:34:55Z lean -j1 -DwarningAsError=true -o EightCounts.olean EightCounts.lean exit 0 1.207
+2026-12-27T07:34:56Z lean -j1 -DwarningAsError=true -o EightRows.olean EightRows.lean exit 0 1.141
+2026-12-27T07:34:57Z lean -j1 -DwarningAsError=true -o ExactCut.olean ExactCut.lean exit 0 1.25
+2026-12-27T07:34:58Z lean -j1 -DwarningAsError=true -o Labelled.olean Labelled.lean exit 0 1.233
+2026-12-27T07:34:59Z lean -j1 -DwarningAsError=true -o Supplement.olean Supplement.lean exit 0 0.986
+2026-12-27T07:35:00Z lean -j1 -DwarningAsError=true -o Cases.olean Cases.lean exit 0 0.974
+2026-12-27T07:35:01Z lean -j1 -DwarningAsError=true -o CasesScan.olean CasesScan.lean exit 0 0.908
+2026-12-27T07:35:03Z lean -j1 -DwarningAsError=true -o SmallGraphs.olean SmallGraphs.lean exit 0 1.759
+2026-12-27T07:35:10Z lean -j1 -DwarningAsError=true -o Tables.olean Tables.lean exit 0 7.324
+2026-12-27T07:35:13Z lean -j1 -DwarningAsError=true -o Controls.olean Controls.lean exit 0 2.403
+2026-12-27T07:35:14Z lean -j1 -DwarningAsError=true -o Rotation.olean Rotation.lean exit 0 1.013
+2026-12-27T07:35:15Z lean -j1 -DwarningAsError=true -o Stabilize.olean Stabilize.lean exit 0 0.842
+2026-12-27T07:35:16Z lean -j1 -DwarningAsError=true -o ExtraTests.olean ExtraTests.lean exit 0 1.09
+2026-12-27T07:35:17Z lean -j1 -DwarningAsError=true -o Tests.olean Tests.lean exit 0 0.873
+2026-12-27T07:35:20Z lean -j1 -DwarningAsError=true -o Audit.olean Audit.lean exit 0 3.131
+870 axiom reports accepted, full type transcript matched
+2026-12-27T07:35:22Z leanchecker --verbose Extremal exit 0 2.714
+2026-12-27T07:35:24Z leanchecker --verbose Balance exit 0 1.596
+2026-12-27T07:35:25Z leanchecker --verbose Graph exit 0 1.484
+2026-12-27T07:35:27Z leanchecker --verbose Allocation exit 0 1.457
+2026-12-27T07:35:28Z leanchecker --verbose Cut exit 0 1.517
+2026-12-27T07:35:30Z leanchecker --verbose Ready exit 0 1.635
+2026-12-27T07:35:32Z leanchecker --verbose ThreeCase exit 0 1.664
+2026-12-27T07:35:33Z leanchecker --verbose Shapes exit 0 1.618
+2026-12-27T07:35:35Z leanchecker --verbose Scalar exit 0 1.627
+2026-12-27T07:35:37Z leanchecker --verbose Translate exit 0 1.632
+2026-12-27T07:35:38Z leanchecker --verbose Bridge exit 0 1.716
+2026-12-27T07:35:40Z leanchecker --verbose Upper exit 0 1.573
+2026-12-27T07:35:42Z leanchecker --verbose Optimum exit 0 1.606
+2026-12-27T07:35:43Z leanchecker --verbose Orbits exit 0 1.533
+2026-12-27T07:35:45Z leanchecker --verbose Row exit 0 1.5
+2026-12-27T07:35:46Z leanchecker --verbose Profiles exit 0 1.635
+2026-12-27T07:35:48Z leanchecker --verbose Three exit 0 1.412
+2026-12-27T07:35:49Z leanchecker --verbose Standard exit 0 1.504
+2026-12-27T07:35:51Z leanchecker --verbose Quotients exit 0 1.702
+2026-12-27T07:35:52Z leanchecker --verbose DP exit 0 1.543
+2026-12-27T07:35:54Z leanchecker --verbose Ranking exit 0 1.595
+2026-12-27T07:35:56Z leanchecker --verbose Scan exit 0 1.827
+2026-12-27T07:35:57Z leanchecker --verbose Size exit 0 1.709
+2026-12-27T07:35:59Z leanchecker --verbose Cycles exit 0 1.827
+2026-12-27T07:36:01Z leanchecker --verbose Families exit 0 1.684
+2026-12-27T07:36:03Z leanchecker --verbose Chart exit 0 1.598
+2026-12-27T07:36:04Z leanchecker --verbose PartitionRow exit 0 1.651
+2026-12-27T07:36:06Z leanchecker --verbose Formula exit 0 1.979
+2026-12-27T07:36:08Z leanchecker --verbose Active exit 0 1.84
+2026-12-27T07:36:10Z leanchecker --verbose Force exit 0 1.756
+2026-12-27T07:36:11Z leanchecker --verbose AutoIso exit 0 1.476
+2026-12-27T07:36:13Z leanchecker --verbose Main29 exit 0 1.595
+2026-12-27T07:36:14Z leanchecker --verbose Masked exit 0 1.39
+2026-12-27T07:36:16Z leanchecker --verbose Canonical exit 0 1.613
+2026-12-27T07:36:18Z leanchecker --verbose EightCounts exit 0 1.667
+2026-12-27T07:36:19Z leanchecker --verbose EightRows exit 0 1.707
+2026-12-27T07:36:21Z leanchecker --verbose ExactCut exit 0 1.529
+2026-12-27T07:36:22Z leanchecker --verbose Labelled exit 0 1.685
+2026-12-27T07:36:24Z leanchecker --verbose Supplement exit 0 1.609
+2026-12-27T07:36:26Z leanchecker --verbose Cases exit 0 1.494
+2026-12-27T07:36:27Z leanchecker --verbose CasesScan exit 0 1.577
+2026-12-27T07:36:29Z leanchecker --verbose SmallGraphs exit 0 1.781
+2026-12-27T07:36:36Z leanchecker --verbose Tables exit 0 7.54
+2026-12-27T07:36:39Z leanchecker --verbose Controls exit 0 2.026
+2026-12-27T07:36:40Z leanchecker --verbose Rotation exit 0 1.492
+2026-12-27T07:36:41Z leanchecker --verbose Stabilize exit 0 1.409
+2026-12-27T07:36:43Z leanchecker --verbose ExtraTests exit 0 1.452
+2026-12-27T07:36:44Z leanchecker --verbose Tests exit 0 1.431
+2026-12-27T07:36:46Z leanchecker --verbose Audit exit 0 1.623
+PASS 49 modules including Audit 870 declarations

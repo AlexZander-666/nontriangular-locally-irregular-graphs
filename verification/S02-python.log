@@ -1,0 +1,4 @@
+{"deleted": 1, "labeled": 3, "maximum": 2, "n": 3, "unlabeled": 1}
+{"deleted": 3, "labeled": 4, "maximum": 3, "n": 4, "unlabeled": 1}
+{"deleted": 4, "labeled": 70, "maximum": 6, "n": 5, "unlabeled": 2}
+PASS empty and singleton classes, n=8 and n=9, triangles versus cycle, all 2 by 4 types
