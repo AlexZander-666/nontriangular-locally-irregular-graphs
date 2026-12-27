@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=14pt]{geometry}
+\usepackage{graphicx,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Maximum locally irregular graphs of nontriangular order},pdfauthor={Bowen Zuo and Xiaojuan Luo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{T}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength\emergencystretch{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Maximum locally irregular graphs\\[4pt]of nontriangular order\par}
+\vspace{5mm}
+{\large Bowen Zuo\quad and\quad Xiaojuan Luo}\par
+\smallskip
+East China University of Science and Technology, Shanghai, China\\
+\small\texttt{blackwhitez246@gmail.com}\quad
+\texttt{luoxj@ecust.edu.cn} (corresponding author)
+\end{center}
+\begin{abstract}
+We describe all graphs with the largest possible number of edges subject to adjacent vertices having distinct degrees. For every nontriangular order, at most five degree classes of the complement can have edges to other classes. We derive the possible class sizes from a weight reduction that preserves all equality cases in the resulting list. We give an invertible construction by successive coefficient extraction, an isomorphism test using three compatible partial maps, and a formula for the number of isomorphism classes. The formula sums over integer partitions and imposes the degree constraints at each vertex. It requires no automorphism orders as input.
+\end{abstract}
+
+\section{The equality problem}
+A finite simple graph is \emph{locally irregular} if the two ends of each edge have different degrees. Write $\LL_n$ for the family of such graphs with as many edges as possible on $n$ vertices. We count up to ordinary graph isomorphism and write $N(n)$ for the resulting number. We impose no connectivity condition.
+
+Bensmail et al.\ \cite[Sections 4.2 and 5]{B} studied the complete-graph deletion problem and asked about the structure at nontriangular orders. The extremal number is also $p_1(n)$ in the equal-degree endpoint problem of Chen and Ma \cite[Theorem 12]{CM}. Luo \cite[Theorem 1]{L} determines the value at every order and constructs a representative. For triangular order the complement is a disjoint union of cliques of successive orders. At other orders, the positions of the edges between classes remain to be described \cite[Section 9]{L}.
+
+\begin{theorem}\label{main}
+Let $n\ge3$ be nontriangular. The complements of graphs in $\LL_n$ have at most five degree classes incident with edges between classes. Sections~\ref{sec:list} and~\ref{sec:index} give all such complements and an inverse encoding. The test in Section~\ref{sec:iso} decides isomorphism and returns a witness when one exists. Formula~\eqref{eq:count} gives $N(n)$.
+\end{theorem}
+
+The value of the optimum by itself does not determine the equality cases. For example, at $n=5$ there are two orbits. One complement consists of an isolated edge and a triangle. The other has an isolated vertex, a triangle and a leaf attached to a vertex of that triangle. They have the same number of edges but different degree classes. Below, the selection of one representative for an existence proof will be kept separate from the list of all possible classes.
+
+\section{The deletion budget}
+Write $T_i=i(i+1)/2$ and take the unique $h$ such that $T_{h-1}<n<T_h$. Put
+\[
+ t=n-T_{h-1},\qquad D=h-t,\qquad
+ B=\sum_{i=1}^{h-1}i(i-1)+(h-1)t .
+\]
+Thus $h\ge3$ and $1\le t<h$. In the complement $H=\overline G$, let $C_i$ consist of vertices of degree $i-1$, and put $s_i=|C_i|$ for $1\le i\le n$, extending by zero above $n$. Complementation preserves equality of degrees. Hence $G$ is locally irregular exactly when every $C_i$ induces a clique in $H$. It follows that
+\begin{equation}\label{eq:dem}
+ 0\le s_i\le i,\qquad d_i=i-s_i,\qquad b_i=s_i d_i .
+\end{equation}
+Here $d_i$ is the number of external neighbors required at each vertex of $C_i$, and $b_i$ is its class total. A full class ($s_i=i$) forms a component in $H$. We keep the coordinate $s_1$ for isolated vertices.
+
+Following Luo \cite[Lemma 2]{L}, put $u_j=h-j-s_{h-j}$ for $1\le j<h$ and $u_j=0$ for $j\ge h$. Set
+\begin{align*}
+ U&=\sum_j u_j,& q&=\sum_j j u_j,& v&=\sum_{i\ge h}(i-h)s_i,\\
+ X&=t+U,& F(u)&=X^2-ht-\sum_j u_j^2-q .
+\end{align*}
+The high classes $i\ge h$ contain $X$ vertices. Denote their union by $W$. Let $\alpha$ count missing edges in $H[W]$ and $\beta$ count edges between distinct low classes. The degree sum starts at $B$, with each missing low vertex of index $h-j$ contributing an extra $j$ upon being moved to level $h$. The excess above level $h$ is $v$. Counting the cut at $W$ from its two sides gives
+\[
+ X(h-X)+v+2\alpha=\sum_{j<h}u_j(h-j-u_j)-2\beta .
+\]
+Consequently
+\begin{equation}\label{eq:cut}
+ 2|E(H)|=B+q+v,\qquad F(u)=v+2\alpha+2\beta .
+\end{equation}
+
+For the scalar optimization allow all finitely supported sequences of nonnegative integers indexed by positive integers. Write $e_j$ for a unit vector and set
+\begin{equation}\label{eq:ext}
+ q_0=\min_{F(u)\ge0}q(u),\qquad I=\ceil{(B+q_0)/2}+\eps .
+\end{equation}
+Here $\eps=1$ precisely when $B+q_0$ is even, the sole minimizing feasible vector is $q_0e_1$, and $F(q_0e_1)>0$. Otherwise $\eps=0$. Since $F(De_1)=(t-1)D$, it suffices to consider weights at most $D$.
+
+Luo's theorem \cite[Theorem 1]{L} gives $I$ as the minimum number of deleted edges. We include the argument in Appendix~\ref{app}, including the exceptional correction. Put $c=2I-B-q_0=((B+q_0)\bmod 2)+2\eps$. In particular $c\in\{0,1,2\}$. Every optimum satisfies
+\begin{equation}\label{eq:room}
+ q\ge q_0,\qquad q+v=q_0+c,\qquad 0\le v\le c .
+\end{equation}
+\section{All size profiles}\label{sec:list}
+For each $v\le c$ use $q=q_0+c-v$. Partitioning $v$ into positive parts records the displacement of vertices above level $h$. No vertex lies above level $h+2$.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$v$&$q$&$s_h$&$s_{h+1}$&$s_{h+2}$\\\midrule
+0&$q_0+c$&$X$&0&0\\
+1&$q_0+c-1$&$X-1$&1&0\\
+2&$q_0$&$X-2$&2&0\\
+2&$q_0$&$X-1$&0&1\\\bottomrule
+\end{tabular}
+\end{center}
+Both last rows require $c=2$, so uniqueness forces $u=q_0e_1$.
+
+\begin{lemma}\label{reduction}
+In an optimum, if $u_j>0$ for $j\ge3$, then $j+v\le4$. If $u_4>0$, then $u_4=1$ and $v=0$.
+\end{lemma}
+\begin{proof}
+In the scalar problem replace $u$ by $u'=u-e_j+e_1+e_2$. We need only its formal feasibility. Direct substitution gives
+\begin{equation}\label{eq:split}
+ q'=q-(j-3),\qquad F(u')-F(u)=2(t+U-u_1-u_2+u_j-1)+j-3>0 .
+\end{equation}
+Indeed $U-u_1-u_2\ge u_j\ge1$. Thus $q'\ge q_0$, giving $j-3+v\le c$. Equality of the left side to two would force $c=2$ and $q'=q_0$, although $u'_2>0$. This contradicts uniqueness. A second replacement at $j=4$ would again give a feasible vector of weight at most $q_0$ with positive second entry, which is impossible.
+\end{proof}
+
+For computing $q_0$, the same operation rules out any minimizing vector with a part at least four. A part three can be replaced without changing the weight. These replacements preserve the presence of a nonfirst part. It therefore suffices to compute
+\begin{equation}\label{eq:S}
+ S(q,y)=F((q-2y)e_1+ye_2)=(2t-1)q-tD+2y(q-t-2y)
+\end{equation}
+for $0\le q\le D$ and $0\le2y\le q$. The first weight with a nonnegative value gives $q_0$. At that weight the unique feasible vector is pure first if and only if the feasible $y$ form the singleton $\{0\}$. Two-part optimization for the scalar problem also occurs in \cite[Section 2]{A}. The point of Lemma~\ref{reduction} is to retain all equality cases.
+
+For the list itself take $u_4\in\{0,1\}$, admitting one only if $v=0$ and $c>0$. Take all $u_3,u_2\ge0$ with $u_1=q-4u_4-3u_3-2u_2\ge0$. Set higher entries to zero. Require $u_j=0$ for $j\ge h$ and $u_j\le h-j$ below $h$. Recover $s_{h-j}=h-j-u_j$ and append the high row, using the restriction for $v=2$. Keep $0\le s_i\le i$, zero entries above $n$, $\sum s_i=n$, and $F-v$ even and nonnegative. Denote this list by $\SSS_n$. The sizes recover $u,v$ and the high row uniquely. No ordering of the deficits is imposed.
+
+Let $J=\{i:0<s_i<i\}$. For $v=0,1,2$ the respective bounds on the numbers of low and high classes in $J$ are $(4,1),(3,2),(1,2)$. All classes of index at most $h-5$ are full. Thus $m=\sum_{i\in J}s_i\le n-T_{\max(0,h-5)}=O(h)$. Since $q\le D+2$, there are $O(h^2)$ short rows to check. The numerical filters can still admit an unrealizable row.
+
+\section{Vertex requirements and inverse indexing}\label{sec:index}
+For a row $s$ use consecutive blocks of $0,\ldots,n-1$ as ordered classes of the stated sizes. Insert their internal cliques. Write $E_*$ for the pairs joining distinct classes in $J$. Assign one variable $x_z$ to each vertex of an active class, with $d_z=d_i$ for $z\in C_i$. The number of completions on these fixed classes is
+\begin{equation}\label{eq:index}
+ L_s=\left[\prod_z x_z^{d_z}\right]\prod_{\{z,w\}\in E_*}(1+x_zx_w).
+\end{equation}
+Indeed, each choice of terms selects one edge set, and each exponent is the corresponding external degree. Empty products give one. With a single active class the positive demand cannot be met. Only rows with $L_s>0$ contribute.
+
+Order the optional edges lexicographically and let $w_k$ be the incidence vector of edge $k$, for $1\le k\le M$. Count completions of residual demand $r$ on the suffix starting at $k$ by
+\[
+ D_{M+1}(r)=\mathbf1_{r=0},\qquad
+ D_k(r)=D_{k+1}(r)+D_{k+1}(r-w_k).
+\]
+A negative coordinate gives zero. The two terms partition the completions by the first decision. Merge equal states. Starting with $r=d$ and $0\le a<D_1(d)=L_s$, put $b=D_{k+1}(r)$. If $a<b$, skip the edge. Otherwise take it and replace $(a,r)$ by $(a-b,r-w_k)$. The recurrence keeps the new index within its suffix interval, ending at $(0,0)$. Conversely, add the skipped interval length $b$ at every take, updating the demands. Induction on the suffix length proves these procedures inverse. No smaller-index graph has to be generated.
+
+Each resulting vertex in $C_i$ has degree $s_i-1+d_i=i-1$ in $H$. Hence these are exactly the degree classes, the complement is locally irregular, and \eqref{eq:room} gives precisely $I$ deletions. Conversely, every optimum has one row by Section~\ref{sec:list}. Take its complement and move each degree class in increasing vertex order to its prescribed block. All edges outside the forced cliques satisfy the demand equations. Recording the relabeling and the index reconstructs the original labeled graph. In particular, for unrestricted labels the total is $\sum_s n!L_s/\prod_i s_i!$.
+
+\section{One isomorphism across all blocks}\label{sec:iso}
+Complementation commutes with isomorphism. Distinct rows cannot be isomorphic. In one row the class numbers are intrinsic. Full classes can be matched in order, since their components are complete and have no external edges. We now describe a test on the remaining vertices.
+
+Start with the class colors. If additional images are prescribed, first check that they form a color-preserving partial injection, then give each prescribed pair its own common color on the two sides. At each refinement replace the color by the old color together with the multiset of neighbor colors, using the same encoding in both graphs. Reject unequal color multiplicities. Every permitted isomorphism preserves each new color by induction. A proper split increases the number of colors, so one reaches stability.
+
+Match singleton colors and verify their induced graphs. If at most two vertices remain, arbitrary matching within each remaining color suffices, followed by a full check. Indeed, a remaining pair has identical adjacency to each singleton, and the common color counts determine the internal adjacency of the pair. Rejection under prescribed images concerns only those images.
+
+List remaining source vertices consecutively by color. Deal the list cyclically into three parts, continuing the rotation across color boundaries. For each part tabulate the color-preserving partial injections that preserve adjacency and nonadjacency internally and against the fixed vertices. An empty part has the empty row. Two rows from different tables are compatible when their images are disjoint and all cross-pairs have equal adjacency indicators. Store for each row in tables one and two a bit set of its compatible rows in table three.
+
+For each compatible pair from the first two tables, intersect its two bit sets. A nonempty intersection supplies a third row. The union with the fixed images is injective and hence bijective. The tests cover every pair, so this union is an isomorphism. Conversely, the restrictions of a permitted isomorphism survive every test and witness such an intersection. The procedure thus returns a witness or certifies nonexistence. In particular, three independent blockwise tests could lose the requirement of one common permutation on a shared class.
+
+If $m'$ vertices remain, each table contains at most $(h+2)^{\ceil{m'/3}}$ rows. With $m'>2$, every nonsingleton color is divided between at least two parts. The tables only store partial maps. The algorithm uses pairwise compatibility and intersections, without a list of complete permutations or a loop over triples of partial maps.
+
+\section{Counting by cycle types}
+Choose a partition $\lambda_i\vdash s_i$ for each $i\in J$. Give each part its own cycle label $C$, length $a_C$, class $i(C)$ and variable $z_C$. Write $m_{i,a}$ for the multiplicity of part $a$. Put
+\[
+ W_i(\lambda_i)=\frac{s_i!}{\prod_{a\ge1}a^{m_{i,a}}m_{i,a}!},
+ \qquad g_{CD}=\gcd(a_C,a_D).
+\]
+Define
+\[
+ K_s(\lambda)=
+ \left[\prod_C z_C^{d_{i(C)}}\right]
+ \prod_{i(C)<i(D)}
+ (1+z_C^{a_D/g_{CD}} z_D^{a_C/g_{CD}})^{g_{CD}} .
+\]
+Then
+\begin{equation}\label{eq:count}
+ \boxed{\displaystyle
+ N(n)=\sum_{s\in\SSS_n}
+ \frac{\sum_{(\lambda_i\vdash s_i)_{i\in J}}
+        \big(\prod_{i\in J} W_i(\lambda_i)\big)K_s(\lambda)}
+      {\prod_{i\in J}s_i!}.}
+\end{equation}
+
+\paragraph{Fixed realizations.}
+Use the same permutation of a class in every incident block. For two cycles of lengths $a,b$ in different classes, write the potential edges as $\mathbb Z/a\mathbb Z\times\mathbb Z/b\mathbb Z$. Their simultaneous rotation adds $(1,1)$. No endpoint swap is possible. Each orbit has length $\lcm(a,b)=ab/g$, where $g=\gcd(a,b)$, so there are $g$ orbits. In one orbit each vertex on the first side occurs $b/g$ times, each on the second $a/g$ times. A fixed subset consists of whole orbits. Choosing $r$ of them contributes $rb/g,ra/g$ at each respective vertex and has multiplicity $\binom gr$. This gives the displayed factor. One variable per cycle suffices because every vertex on it receives the same contribution. Sharing this variable over all its partners enforces the aggregate requirement at each vertex. The count for the identity reduces to \eqref{eq:index}.
+
+\paragraph{The orbit sum.}
+Within a row, Section~\ref{sec:iso} identifies isomorphism with the action of $\prod_i\sym_{s_i}$. Empty and full classes act trivially, so we may omit them. For $\Gamma=\prod_{i\in J}\sym_{s_i}$, double count the pairs $(\sigma,H)$ with $\sigma H=H$. Each orbit contributes its size times one stabilizer size, namely $|\Gamma|$. Conjugate elements fix equally many realizations. Writing permutations in cycles gives $W_i$ since each length-$a$ cycle admits $a$ starting positions and the $m_{i,a}$ cycles of that length may be ordered arbitrarily. Thus the weighted sum for the row is divided by the group order once. Unrealizable rows contribute zero. Summing over the disjoint rows proves \eqref{eq:count} and completes Theorem~\ref{main} subject to the known extremal formula.
+
+\paragraph{Evaluation.}
+Start with the constant term one and multiply the factors by updating the vector of exponents for each $0\le r\le g$. Combine equal vectors. Discard a vector if a coordinate exceeds its target or if the maximum remaining increment cannot reach the target. Both tests are necessary for every complete choice, including when multiplying in reverse for the suffix tables. The number of states is at most $\prod_C(d_{i(C)}+1)$. The number of partition tuples is at most $2^m$, by comparison with ordered compositions. Each pair allows at most $h+3$ increments. Together these give $2^{O(h\log h)}$ integer arithmetic operations up to polynomial factors. Arithmetic is exact. No practicality claim for large orders is intended.
+
+\paragraph{Two checks.}
+For two classes of two vertices with demand one, the four pairs of permutation types have fixed counts $2,0,0,2$, each with weight one. The double transposition has two edge orbits, either of which is a matching. The average is one. Constraining only the edge total would admit six labeled choices instead of two.
+For $n=8$ we have $h=4,t=2,q_0=2,c=2$. At $v=2$ both high rows pass the numerical test. On the prescribed vertex classes, the row with $(s_3,s_4,s_5)=(1,2,2)$ admits the unique completion using all edges from $C_5$ to $C_3\cup C_4$. In the other row $(s_3,s_4,s_6)=(1,3,1)$ the vertex in $C_6$ needs five external neighbors but only four are available. This is why the coefficient test is needed.
+
+\appendix
+\section{Attainment of the deletion budget}\label{app}
+For completeness we give the arguments needed from Luo \cite[Lemmas 2--4, Proposition 5 and Section 5]{L}. Only this appendix chooses a preferred minimizer.
+
+\subsection{Lower bound and realization}
+Equation~\eqref{eq:cut} gives $2|E(H)|\ge B+q_0$. If $\eps=1$ and the uncorrected bound were attained, evenness would force $v=0$ and $u=q_0e_1$. All high vertices would be in one clique, and only one low class could meet another class. Thus $\alpha=\beta=0$, contrary to $F>0$.
+
+For fixed sizes, suppose a symmetric matrix of nonnegative integral quotas $e_{ik}$ with zero diagonal satisfies
+\[
+ e_{ik}\le s_i s_k,\qquad \sum_{k\ne i}e_{ik}=b_i .
+\]
+First select that many distinct pairs in every block. Within a class of unequal external degrees the average is the integer $d_i$, so the largest and smallest external degrees $a,b$ differ by at least two. An external neighbor of a maximum vertex is missing from the neighborhood of a minimum vertex. Moving the endpoint to the latter preserves all quotas and decreases the sum of squares of the external degrees by $2(a-b-1)$. This terminates with all degrees correct. Necessity follows by counting. This also follows from the joint degree matrix criterion \cite[Theorem 9]{J}, isolating degree zero and counting diagonal edges twice. Switch connectivity of realizations does not identify isomorphism classes.
+
+If $\min(b_i,b_k)\le s_i s_k$ for every pair, quotas exist whenever $\sum b_i=2M$ and every $b_i\le M$. For $M>0$, decrease two largest entries by one. Both were positive and all entries previously equal to $M$ were decreased. The new maximum is at most $M-1$, so induction pairs the demands. Each pair receives at most the smaller of its two original demands.
+
+Suppose $v=0$, $U\le D$, $q\le h-1$, and $u_1\ge u_j$ for every $j\ge2$. For positive entries, $j+u_j-1\le ju_j\le h-1$, which gives legal sizes. Set
+\[
+ A=(t+U)(h-t-U),\qquad L_j=u_j(h-j-u_j),\qquad R=\sum_{j\ge2}L_j.
+\]
+A low class can meet the high class since $u_j\le t+U$. For two positive low demands with $j<k$, we have $u_j+u_k+k-1\le q$, giving $u_j\le h-k-u_k$. These are the required pairwise capacities. The largest low demand is $L_1$ because
+\[
+ L_1-L_j=(u_1-u_j)(h-1-u_1-u_j)+(j-1)u_j\ge0 .
+\]
+Since $F=L_1+R-A$, the even-sum and half-sum conditions are precisely
+\begin{equation}\label{eq:balance}
+ F\equiv0\pmod2,\qquad 0\le F\le2R .
+\end{equation}
+
+\subsection{The case \texorpdfstring{$D\ge3$}{D at least 3}}
+Among feasible minimizers of weight choose one with smallest $U$. The entries decrease weakly, since interchanging an inversion lowers $q$ and raises $F$. Only $q_0e_1$ can have $U=q_0$, so selecting that vector implies uniqueness. Write $a=u_1$, $r=\sum_{j\ge2}u_j$ and $y=t+r$. As $F(0)<0$ and $F(e_1)=(2-D)t-1<0$, we have $q_0\ge2$ and $a>0$. Removing one first part would decrease $F$ by $2y-1$ and destroy feasibility. Thus
+\[
+ 0\le F\le2y-2,\qquad F\equiv B+q_0\pmod2 ,
+\]
+where the congruence follows by reducing squares modulo two. If $t\ge2$, then $F((D-1)e_1)=t(D-2)-(D-1)\ge D-3$. Consequently $q_0=D$ implies $t=1$, in which case $B\equiv D\pmod2$ and $F$ is even.
+
+If $r>0$, then $u_2\ge1$ and $\eps=0$. Since $q_0\ge a+r+u_2$,
+\[
+ R\ge u_2(h-2-u_2)\ge h-2-u_2\ge y+D-2-q_0+a\ge y-1 .
+\]
+For even $F$ this proves \eqref{eq:balance}. For odd $F$ we have $q_0\le D-1$ and $R\ge y$. Move one part from the last positive index $\ell\ge2$ to $\ell+1$. This keeps $U$ fixed, leaves the first entry largest and gives $q'=q_0+1\le D$. The change in $F$ is $\delta=2u_\ell-3$, odd and at least $-1$. Hence $F'$ is nonnegative and even. Since $A,L_1$ are unchanged, $R'=R+\delta$, giving $2R'-F'=2R-F+\delta\ge1$.
+
+If $r=0$ then $a=q_0$. For $F=0$ use \eqref{eq:balance} directly. Otherwise $t\ge2$ and $a\le D-1$. Take $j=2$ for odd $F$ and $j=3$ for even $F$ (the exceptional case). Use $(a-1)e_1+e_j$. The first entry remains largest, $U$ is unchanged and $q'=a+j-1\le D+1\le h-1$. Now $R'=h-j-1$ and $F'=F+2a-j-1$ is even and nonnegative. Also
+\[
+ 2R'-F'=2h-2a-j-1-F\ge 2(D-a)-j+1\ge3-j\ge0.
+\]
+In each case the constructed weight is $q_0+c$ and $v=0$, yielding $I$ deletions.
+
+\subsection{The cases \texorpdfstring{$D=1,2$}{D equal to 1 or 2}}
+For $D=1$, $F(e_1)=t-1$. For $D=2$, the values at $e_1,e_2,2e_1$ are $-1,-2,2t-2$. Thus $De_1$ is the unique minimizer. If $t=1$, take the disjoint union of $K_1,\ldots,K_h$ omitting $K_{h-1}$.
+
+Let $t\ge2$. Keep the classes through $h-2$ full and use indices $(a,b,f)=(h-1,h,h+w)$. The entries in the last column are in order $ab,af,bf$.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$D$&$w$&$(s_a,s_b,s_f)$&quotas\\\midrule
+1 & 1 for odd $h$, 2 for even $h$ & $(h-2,h-1,1)$ & $(h-1-z,z-1,z)$\\
+2 & 1 & $(h-3,h-2,2)$ & $(h-4,h-2,h)$\\\bottomrule
+\end{tabular}
+\end{center}
+In the first row $z=(h+w)/2$ is integral and $1\le z\le h-1$. The sizes sum to $2h-2$ and the demands are $h-2,h-1,2z-1$. Each quota fits its block. Since $B+1$ is odd for odd $h$ and even for even $h$, $w=c$. In the second row $h\ge4$, the sizes sum to $2h-3$, and the demands are $2h-6,2h-4,2h-2$. The capacities are $(h-3)(h-2),2(h-3),2(h-2)$, respectively. Here $F(2e_1)>0$ is even and $c=2$. In both rows $q=D$ and $v=c$. The quota construction therefore attains \eqref{eq:ext}.
+
+\clearpage
+\section{Verification and scope}
+The accompanying Lean 4 development proves \texttt{P29.Profiles.classification} for every nontriangular $n\ge3$. Its count is the cardinality of the quotient of actual labeled optima by ordinary graph isomorphism. The sum uses only active classes. The development indexes a size profile on \texttt{Fin n} starting at zero, so stored coordinate $k$ denotes $C_{k+1}$. It uses all profiles satisfying the numerical filters, irrespective of the order used to generate them.
+
+The formal three-table test can operate without optional refinement. The Python implementation additionally refines the colors and fixes full classes. The Lean proofs concern the mathematical algorithms. The Python implementation is checked by independent finite comparisons. We make no claim of a verified Python interpreter or machine-time bound. For $n=3,4,5$ the maximum edge counts are $2,3,6$, the labeled counts are $3,4,70$, and the respective numbers of orbits are $1,1,2$. Here $n=3$ is a triangular control outside the theorem.
+
+The particular ranges in \cite{X} use $m=h-1$, $r=t$, $d=h+1-3t$. That work treats the extremal value in bands and a wedge, with witnesses. The closed-form question for $D>2t$ addressed in \cite{A} is separate from determining all extremizers. Our enumeration uses neither a new claim about that scalar value nor a priority claim about the group average.
+
+\paragraph{Author contributions and disclosure.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated the research. Xiaojuan Luo supervised the research direction. AI assisted with coding and related work. No funding was received.\\[2pt]
+\includegraphics{disclosure.pdf}
+
+\begin{thebibliography}{9}
+\bibitem{B} J. Bensmail, N. Catherinot, F. Fioravantes, C. Marcille and N. Oijid.
+Graph irregularity via edge deletions.
+\href{https://arxiv.org/abs/2511.14514v1}{arXiv:2511.14514v1}, 2025.
+\bibitem{CM} K. Chen and J. Ma.
+A problem of Erd\H{o}s and Hajnal on paths with equal-degree endpoints.
+\href{https://arxiv.org/abs/2503.19569v1}{arXiv:2503.19569v1}, 2025.
+\bibitem{J} \'E. Czabarka, A. Dutle, P. L. Erd\H{o}s and I. Mikl\'os.
+On realizations of a joint degree matrix.
+\href{https://arxiv.org/abs/1302.3548v2}{arXiv:1302.3548v2}, 2013.
+\bibitem{L} E. Z. Y. Luo. Edge-irregulators of complete graphs.
+\href{https://arxiv.org/abs/2612.33060v1}{arXiv:2612.33060v1}, 2026.
+The abstract page uses the title \emph{An investigation on edge irregulators of complete graphs}.
+\bibitem{X} xiao-qiu-qiu. \emph{Local irregular extremal Lean}, paper and formal statements.
+\href{https://github.com/xiao-qiu-qiu/local-irregular-extremal-lean/blob/6de6511a76e23136c6cd9873099a4fca28d1c9f3/paper/local_irregular_paper.tex}{GitHub commit \texttt{6de6511a76e2}}, 15 December 2026.
+\bibitem{A} alvinhhh. The missing range of the complete-graph edge-irregulator formula.
+\href{https://github.com/alvinhhh/solved-conjectures/blob/9a2ea9690075d43647bacf77f3e8c2a02ffec511/results/complete-irregulator/PROOF.md}{GitHub commit \texttt{9a2ea9690075}}, 24 December 2026.
+\end{thebibliography}
+\end{document}

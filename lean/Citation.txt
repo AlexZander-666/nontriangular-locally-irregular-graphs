@@ -1,0 +1,2 @@
+The graph optimization argument follows Ethan Z. Y. Luo, arXiv:2612.33060v1.
+See the accompanying paper for detailed attributions and the theorem map.
