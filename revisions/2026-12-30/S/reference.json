@@ -1,0 +1,10 @@
+{
+  "base": "40213ba4046eadafec11915eaf5dd93e2e362cd2",
+  "article": {
+    "main.tex": "cf2d706108cd9bd53880177b41001f8efc45c1bbb54c39b90f7405069c1a6c0a",
+    "main.pdf": "3097910c7aa4a31a69735554a6e9ec0288cae7adc929ecbb451f13a892e3a1cf",
+    "references.bib": "74adcd0d62d3d43c48425f5896c9c92375f6b0a68ae580172ec146bdc60ad1ff",
+    "main.bbl": "90298eb54823db6fa70ace5eb28d1b3ab384c5440d2eb47679fc8eca38cae374"
+  },
+  "claim": "befac8754e4043d01ff75f5ddf5820a092573107988c13e8ee35972f6e5b6152"
+}

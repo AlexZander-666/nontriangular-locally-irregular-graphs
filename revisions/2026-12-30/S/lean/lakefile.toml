@@ -1,0 +1,12 @@
+name = "irregular29"
+version = "1.0.0"
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "Audit"
+roots = ["Extremal", "Balance", "Graph", "Allocation", "Cut", "Ready", "ThreeCase", "Shapes", "Scalar", "Translate", "Bridge", "Upper", "Optimum", "Orbits", "Row", "Profiles", "Three", "Standard", "Quotients", "DP", "Ranking", "Scan", "Size", "Cycles", "Families", "Chart", "PartitionRow", "Formula", "Active", "Force", "AutoIso", "Main29", "Masked", "Canonical", "EightCounts", "EightRows", "ExactCut", "Labelled", "Supplement", "Cases", "CasesScan", "SmallGraphs", "Tables", "Controls", "Rotation", "Stabilize", "ExtraTests", "Tests", "Audit", "Widths41", "Recover", "Manuscript", "Ordered41", "Pruning41", "Pairing", "Control41", "Checks41", "Audit41", "Short41", "WidthCost", "Layers41", "Cost41", "Join41", "Link41", "Envelope41", "Uniform41", "ControlsCost", "AuditCost", "Mass41", "Rows41", "AuditMass41", "Quota41", "AuditQuota41", "Profile41", "AuditProfile41"]
